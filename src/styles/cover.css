@@ -1,0 +1,49 @@
+.cover { --horizon: 62%; position: relative; height: calc(100svh - var(--dock)); min-height: 600px; max-height: 1180px; overflow: clip; }
+.sky { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s linear; }
+.sky[data-state="ready"] canvas { opacity: 1; }
+.fb-sun { fill: var(--heat); } .fb-moon { fill: var(--ink); } .fb-line { stroke: var(--mute); }
+
+/* The horizon is real: the sun crosses it at sunrise and sunset. */
+.horizon { position: absolute; left: 0; right: 0; top: var(--horizon); height: 1px; background: var(--ink); z-index: 1; opacity: 0.55; }
+.horizon i { position: absolute; top: 0; width: 1px; height: 7px; background: var(--ink); font-style: normal; font-size: 13px; line-height: 1; text-indent: 7px; padding-top: 7px; }
+
+.cover-layer { position: absolute; inset: 0; z-index: 1; }
+/* The reading sits wholly below the horizon, the sky wholly above it. Neither may cross the line. */
+.degrees { position: absolute; left: calc(var(--g) - 0.03em); top: calc(var(--horizon) + 40px); font-size: min(14.5vw, 25vh, 230px); line-height: 0.74; font-weight: 440; font-stretch: 88%; letter-spacing: -0.06em; white-space: nowrap; }
+.degrees sup { font-size: 0.55em; line-height: 0; vertical-align: 0.5em; font-weight: 340; margin-left: 0.04em; }
+
+.cover-text { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cover-text > * { pointer-events: auto; }
+.cover-place { position: absolute; left: var(--g); top: 92px; width: min(35vw, 480px); }
+.cover-place h1 { font-size: clamp(40px, 4.9vw, 82px); font-weight: 520; font-stretch: 92%; letter-spacing: -0.04em; line-height: 0.98; overflow-wrap: anywhere; }
+.cover-place h1 button { text-align: left; letter-spacing: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.12em; transition: text-decoration-color 0.25s; }
+.cover-place h1 button:hover { text-decoration-color: currentColor; }
+.where { margin-top: 10px; color: var(--soft); font-size: 15px; }
+.story { margin-top: 18px; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.42; max-width: 27ch; text-wrap: pretty; }
+.flag { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 560; font-size: 15px; min-height: 32px; }
+.flag::before { content: ""; width: 9px; height: 9px; border: 2px solid var(--alarm); }
+.flag[data-official="true"]::before { background: var(--alarm); }
+
+.cover-facts { position: absolute; left: 42%; right: var(--g); top: calc(var(--horizon) + 36px); }
+.condition { font-size: clamp(24px, 2.5vw, 40px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+.cover-facts dl { margin-top: 22px; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.2fr 1fr; }
+.cover-facts dl div { border-top: 1px solid var(--line); padding: 9px 10px 0 0; }
+.cover-facts dt { font-size: 14px; color: var(--soft); }
+.cover-facts dd { font-size: clamp(19px, 1.55vw, 25px); font-weight: 480; letter-spacing: -0.02em; margin-top: 1px; }
+.cover-note { margin-top: 16px; font-size: 14px; color: var(--soft); }
+
+@media (max-width: 759px) {
+  .cover { --horizon: 60%; min-height: 610px; }
+  .cover-place { top: 64px; width: auto; right: var(--g); }
+  .cover-place h1 { font-size: clamp(34px, 10.5vw, 48px); }
+  .where { margin-top: 4px; font-size: 14px; }
+  .story { display: none; }
+  .flag { margin-top: 4px; }
+  .degrees { font-size: min(29vw, 15svh); top: calc(var(--horizon) + 24px); }
+  .cover-facts { left: var(--g); top: auto; bottom: 16px; }
+  .cover-facts dl { grid-template-columns: repeat(5, auto); margin-top: 10px; }
+  .cover-facts dt { font-size: 12.5px; } .cover-facts dd { font-size: 17px; }
+  .cover-note { display: none; }
+}
+@media (min-width: 760px) and (max-height: 720px) { .story { font-size: 16px; margin-top: 10px; } .cover-note { display: none; } }

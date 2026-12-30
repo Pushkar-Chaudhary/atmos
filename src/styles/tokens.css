@@ -1,0 +1,47 @@
+/* Registered as colours so the whole page can cross-fade from paper to ink at sunset. */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f4f3ef; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #151515; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #5f5f5c; }
+@property --mute { syntax: "<color>"; inherits: true; initial-value: #898989; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #deddd7; }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #ebeae4; }
+
+:root {
+  color-scheme: light;
+  --paper: #f4f3ef;
+  --ink: #151515;
+  --soft: #5f5f5c;      /* secondary text, 5.9:1 on paper */
+  --mute: #898989;      /* marks and rules only, never small text */
+  --line: #deddd7;
+  --shade: #ebeae4;     /* night hours, held space */
+  --heat: #c8811a;
+  --water: #5f7f96;
+  --alarm: #ad4a18;
+
+  --g: clamp(20px, 3.4vw, 60px);
+  --track-l: calc(var(--g) + 148px);
+  --track-r: calc(var(--g) + 76px);
+  --dock: 78px;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --font: var(--font-mona), "Helvetica Neue", Arial, sans-serif;
+
+  transition: --paper 0.9s linear, --ink 0.9s linear, --soft 0.9s linear, --mute 0.9s linear, --line 0.9s linear, --shade 0.9s linear;
+}
+:root[data-theme="ink"] {
+  color-scheme: dark;
+  --paper: #151515;
+  --ink: #f0efea;
+  --soft: #a5a49e;
+  --mute: #757571;
+  --line: #2f2f2d;
+  --shade: #1c1c1c;
+  --heat: #dc9a3c;
+  --water: #86a6bd;
+  --alarm: #e07c45;
+}
+@media (max-width: 759px) {
+  :root { --track-l: var(--g); --track-r: var(--g); --dock: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}

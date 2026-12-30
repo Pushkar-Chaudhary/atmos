@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--font); font-stretch: 100%; -webkit-font-smoothing: antialiased; padding-bottom: calc(var(--dock) + env(safe-area-inset-bottom)); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--mute); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--paper); }
+text { font-family: var(--font); }
+
+h2 { font-size: clamp(34px, 4.3vw, 68px); font-weight: 480; font-stretch: 92%; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 560; line-height: 1.3; }
+.lede { font-size: 17px; line-height: 1.5; color: var(--soft); max-width: 44ch; text-wrap: pretty; }
+.link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: var(--g); top: -60px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 16px; }
+.skip:focus { top: 10px; }
+.hold { background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat; }
+main { transition: opacity 0.35s linear; }
+main[data-busy="true"] { opacity: 0.45; }
+.fault { position: relative; z-index: 6; display: flex; gap: 20px; align-items: baseline; padding: 14px var(--g); background: var(--ink); color: var(--paper); margin-top: 68px; margin-bottom: -68px; }
